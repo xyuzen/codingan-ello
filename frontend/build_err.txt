@@ -1,0 +1,29 @@
+
+> frontend@0.0.0 build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 2180 modules transformed.
+Γ£ù Build failed in 4.73s
+error during build:
+src/components/LandingPage.jsx (4:102): "Instagram" is not exported by "node_modules/lucide-react/dist/esm/lucide-react.js", imported by "src/components/LandingPage.jsx".
+file: C:/xampp/htdocs/iniukk/frontend/src/components/LandingPage.jsx:4:102
+
+2: import { useNavigate } from 'react-router-dom';
+3: import { motion } from 'framer-motion';
+4: import { Car, Shield, MapPin, Users, Activity, FileBarChart, Camera, QrCode, CreditCard, Mail, Phone, Instagram, Face...
+                                                                                                         ^
+5: 
+6: const LandingPage = () => {
+
+    at getRollupError (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/parseAst.js:402:41)
+    at error (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/parseAst.js:398:42)
+    at Module.error (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17040:16)
+    at Module.traceVariable (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17452:29)
+    at ModuleScope.findVariable (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:15070:39)
+    at ReturnValueScope.findVariable (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at FunctionBodyScope.findVariable (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at Identifier.bind (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5447:40)
+    at Property.bind (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2829:23)
+    at ObjectExpression.bind (file:///C:/xampp/htdocs/iniukk/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2825:28)

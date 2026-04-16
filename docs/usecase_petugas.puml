@@ -1,0 +1,59 @@
+@startuml UC_Petugas
+' ============================================================
+'  USE CASE - Petugas (Gate Masuk & Keluar)
+'  Griya Smart Parking System
+' ============================================================
+left to right direction
+skinparam backgroundColor #FAFAFA
+skinparam usecase {
+  BackgroundColor #E8F5E9
+  BorderColor #2E7D32
+  FontColor #1B5E20
+}
+skinparam actor {
+  BackgroundColor #FFF9C4
+  BorderColor #F9A825
+  FontColor #212121
+}
+skinparam shadowing false
+
+actor Petugas
+
+rectangle "Operasi Gate Parkir" {
+
+  package "Kendaraan Masuk" {
+    usecase "Input / Scan Plat Nomor" as M1
+    usecase "Pilih Jenis Kendaraan"   as M2
+    usecase "Pilih Area Parkir"       as M3
+    usecase "Ambil Foto Masuk"        as M4
+    usecase "Generate Tiket QR"       as M5
+    usecase "Tiket Anonim"            as M6
+  }
+
+  package "Kendaraan Keluar" {
+    usecase "Scan QR / Input Plat"    as K1
+    usecase "Cek Status Member"       as K2
+    usecase "Hitung Biaya Parkir"     as K3
+    usecase "Proses Tiket Hilang"     as K4
+    usecase "Pilih Metode Pembayaran" as K5
+    usecase "Cetak Struk / Resi"      as K6
+    usecase "Ambil Foto Keluar"       as K7
+  }
+}
+
+Petugas --> M1
+Petugas --> M2
+Petugas --> M3
+Petugas --> M4
+Petugas --> M5
+M6 ..> M1 : <<extend>>
+
+Petugas --> K1
+Petugas --> K3
+K2 ..> K3 : <<include>>
+K4 ..> K3 : <<extend>>
+K5 ..> K3 : <<include>>
+K6 ..> K3 : <<include>>
+K7 ..> K1 : <<extend>>
+
+@enduml

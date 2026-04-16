@@ -1,0 +1,49 @@
+@startuml UC_Admin
+' ============================================================
+'  USE CASE - Admin (Manajemen Sistem)
+'  Griya Smart Parking System
+' ============================================================
+left to right direction
+skinparam backgroundColor #FAFAFA
+skinparam usecase {
+  BackgroundColor #FCE4EC
+  BorderColor #C62828
+  FontColor #212121
+}
+skinparam actor {
+  BackgroundColor #EDE7F6
+  BorderColor #4527A0
+  FontColor #212121
+}
+skinparam shadowing false
+
+actor Admin
+
+rectangle "Manajemen Sistem (Admin)" {
+  usecase "Lihat Dashboard & Statistik"      as A1
+  usecase "Kelola User\n(Tambah/Non-aktif/Hapus)"  as A2
+  usecase "Kelola Area Parkir\n(Kapasitas & Jenis)" as A3
+  usecase "Kelola Tarif\n(Harga per Jam)"           as A4
+  usecase "Kelola Member\n(Daftar & Toggle Status)" as A5
+  usecase "Kelola Data Kendaraan"                   as A6
+  usecase "Monitor Parkir Live\n(Slot Real-time)"   as A7
+  usecase "Lihat Riwayat\nLog Aktivitas"            as A8
+  usecase "Lihat Foto Parkir\n(Masuk & Keluar)"     as A9
+  usecase "Simpan Log Otomatis"                     as A10
+}
+
+Admin --> A1
+Admin --> A2
+Admin --> A3
+Admin --> A4
+Admin --> A5
+Admin --> A6
+Admin --> A7
+Admin --> A8
+Admin --> A9
+
+A2 ..> A10 : <<include>>
+A4 ..> A10 : <<include>>
+A5 ..> A10 : <<include>>
+
+@enduml

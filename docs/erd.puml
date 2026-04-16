@@ -1,0 +1,117 @@
+@startuml Griya_Smart_Parking_ERD
+
+!define TABLE(x) class x << (T,#FFAAAA) >>
+!define PK(x)    <u>x</u>
+!define FK(x)    <color:#1565C0>x</color>
+
+hide methods
+hide stereotypes
+skinparam classBackgroundColor #FFFDE7
+skinparam classBorderColor #F57F17
+skinparam classHeaderBackgroundColor #FFA000
+skinparam classFontColor #212121
+skinparam classBorderThickness 1.5
+skinparam shadowing false
+skinparam linetype ortho
+skinparam backgroundColor #FAFAFA
+
+' ─────────────────────────────
+'  ENTITIES
+' ─────────────────────────────
+
+TABLE(tb_user) {
+  PK(id_user)       INT          AUTO_INCREMENT
+  nama_lengkap      VARCHAR(100)
+  username          VARCHAR(50)  UNIQUE
+  password          VARCHAR(255)
+  role              ENUM(admin, petugas, owner)
+  status_aktif      BOOLEAN      DEFAULT TRUE
+}
+
+TABLE(tb_area_parkir) {
+  PK(id_area)       INT          AUTO_INCREMENT
+  nama_area         VARCHAR(100)
+  jenis_kendaraan   ENUM(motor, mobil, all)
+  kapasitas         INT
+  terisi            INT          DEFAULT 0
+}
+
+TABLE(tb_tarif) {
+  PK(id_tarif)      INT          AUTO_INCREMENT
+  jenis_kendaraan   ENUM(motor, mobil, lainnya)
+  tarif_per_jam     DECIMAL(10,2)
+}
+
+TABLE(tb_kendaraan) {
+  PK(id_kendaraan)  INT          AUTO_INCREMENT
+  plat_nomor        VARCHAR(20)  UNIQUE
+  jenis_kendaraan   VARCHAR(50)
+  warna             VARCHAR(30)
+  pemilik           VARCHAR(100)
+}
+
+TABLE(tb_transaksi) {
+  PK(id_parkir)         INT           AUTO_INCREMENT
+  FK(id_kendaraan)      INT
+  FK(id_tarif)          INT
+  FK(id_area)           INT
+  waktu_masuk           DATETIME
+  waktu_keluar          DATETIME      NULL
+  durasi_jam            INT           NULL
+  biaya_total           DECIMAL(10,2) NULL
+  metode_pembayaran     VARCHAR(20)   DEFAULT 'CASH'
+  foto_masuk            LONGTEXT      NULL
+  foto_keluar           LONGTEXT      NULL
+  status                ENUM(masuk, keluar) DEFAULT 'masuk'
+}
+
+TABLE(tb_member) {
+  PK(id_member)     INT          AUTO_INCREMENT
+  plat_nomor        VARCHAR(20)
+  nama_pemilik      VARCHAR(100)
+  no_hp             VARCHAR(20)
+  tanggal_daftar    DATE
+  berlaku_sampai    DATE
+  status_member     ENUM(aktif, nonaktif)
+}
+
+TABLE(tb_log_aktivitas) {
+  PK(id_log)        INT          AUTO_INCREMENT
+  FK(id_user)       INT
+  aktivitas         TEXT
+  waktu_aktivitas   DATETIME     DEFAULT CURRENT_TIMESTAMP
+}
+
+' ─────────────────────────────
+'  RELATIONSHIPS
+' ─────────────────────────────
+
+tb_kendaraan    "1" --o{ tb_transaksi    : "memiliki >"
+tb_tarif        "1" --o{ tb_transaksi    : "dipakai >"
+tb_area_parkir  "1" --o{ tb_transaksi    : "menampung >"
+tb_user         "1" --o{ tb_log_aktivitas: "mencatat >"
+
+note bottom of tb_transaksi
+  Kolom tambahan via ALTER TABLE:
+  - id_area          (alter_db.php)
+  - metode_pembayaran (alter_add_metode.php)
+  - foto_masuk / foto_keluar (Base64 LONGTEXT)
+end note
+
+note right of tb_member
+  Tidak ada FK ke tb_kendaraan.
+  Relasi lunak via plat_nomor (string match)
+  saat proses transaksi keluar.
+end note
+
+note right of tb_kendaraan
+  Kolom jenis_kendaraan
+  ditambah via alter_db2.php
+end note
+
+note right of tb_area_parkir
+  Kolom jenis_kendaraan
+  ditambah via alter_add_area_jenis.php
+end note
+
+@enduml

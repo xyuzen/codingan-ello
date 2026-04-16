@@ -1,0 +1,897 @@
+:root {
+  /* Color Palette (Dark Theme x Griya Brand) */
+  --clr-bg: #0a0a0a;
+  --clr-surface: #151515;
+  --clr-text-main: #f8fafc;
+  --clr-text-muted: #94a3b8;
+
+  --clr-primary: #e61c24;
+  /* Griya Red */
+  --clr-primary-hover: #b9151c;
+
+  --clr-success: #1baa54;
+  /* Griya Green */
+  --clr-success-hover: #158a43;
+  --clr-success-light: rgba(27, 170, 84, 0.15);
+  --clr-success-text: #4ade80;
+
+  --clr-danger: #ef4444;
+  --clr-danger-hover: #dc2626;
+  --clr-danger-light: rgba(239, 68, 68, 0.15);
+  --clr-danger-text: #f87171;
+
+  --clr-border: #2e2e2e;
+  --clr-input-bg: #202020;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
+
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-family: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--clr-bg);
+  color: var(--clr-text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--clr-text-main);
+}
+
+a {
+  text-decoration: none;
+  color: var(--clr-primary);
+  transition: var(--transition);
+}
+
+/* Premium Layout Utilities */
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  width: 100%;
+}
+
+.header-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.header-title h1 {
+  font-size: 2.5rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--clr-primary), #ff7b7b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.header-title p {
+  color: var(--clr-text-muted);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+/* Tab Navigation */
+.tabs-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  background: var(--clr-surface);
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 0.8s ease-out;
+  border: 1px solid var(--clr-border);
+}
+
+.tab-btn {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+  background: transparent;
+  color: var(--clr-text-muted);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-btn:hover {
+  color: var(--clr-text-main);
+  background: var(--clr-input-bg);
+}
+
+.tab-btn.active-entry {
+  background: var(--clr-success);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(27, 170, 84, 0.4);
+}
+
+.tab-btn.active-exit {
+  background: var(--clr-danger);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.4);
+}
+
+/* Card Aesthetic */
+.glass-card {
+  background: var(--clr-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  padding: 2.5rem;
+  border: 1px solid var(--clr-border);
+  animation: slideUpFade 0.5s ease-out;
+  backdrop-filter: blur(10px);
+}
+
+.card-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: var(--clr-text-main);
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--clr-text-main);
+  font-size: 0.95rem;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--clr-border);
+  background-color: var(--clr-input-bg);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  color: var(--clr-text-main);
+  transition: var(--transition);
+  outline: none;
+}
+
+.form-input:hover,
+.form-select:hover {
+  background-color: #2a2a2a;
+}
+
+.form-input:focus,
+.form-select:focus {
+  background-color: var(--clr-surface);
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 4px rgba(230, 28, 36, 0.15);
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-success {
+  background-color: var(--clr-success);
+  box-shadow: 0 4px 14px 0 rgba(27, 170, 84, 0.3);
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--clr-success-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(27, 170, 84, 0.4);
+}
+
+.btn-danger {
+  background-color: var(--clr-danger);
+  box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--clr-danger-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-primary {
+  background-color: var(--clr-primary);
+  box-shadow: 0 4px 14px 0 rgba(230, 28, 36, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--clr-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(230, 28, 36, 0.5);
+}
+
+/* Alerts */
+.alert {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-weight: 500;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.alert-success {
+  background-color: var(--clr-success-light);
+  color: var(--clr-success-text);
+  border: 1px solid rgba(27, 170, 84, 0.3);
+}
+
+.alert-error {
+  background-color: var(--clr-danger-light);
+  color: var(--clr-danger-text);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Landing Page Utilities */
+.landing-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.landing-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 2rem 2rem 2rem;
+  background: radial-gradient(circle at top left, rgba(230, 28, 36, 0.15), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(27, 170, 84, 0.1), transparent 40%);
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  animation: slideUpFade 0.8s ease-out;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--clr-primary), #ff6b6b, var(--clr-success));
+  background-size: 200% 200%;
+  animation: gradientText 4s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--clr-text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--clr-border);
+  color: var(--clr-text-main);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--clr-text-muted);
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: auto;
+  padding: 2rem;
+  color: var(--clr-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Receipt Print Overrides (Bulletproof Isolation) */
+@media print {
+
+  /* 1. Set basic page colors */
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Hide absolutely every element on the page */
+  body * {
+    visibility: hidden;
+  }
+
+  /* 3. Strip all relative/absolute positioning and transforms from wrappers (like Framer Motion) */
+  * {
+    position: static !important;
+    transform: none !important;
+  }
+
+  /* 4. But make the receipt and all its descendants visible */
+  .receipt-content,
+  .receipt-content * {
+    visibility: visible !important;
+    color: black !important;
+    /* Force text to be black */
+  }
+
+  /* 5. Pull the receipt out of the normal layout flow and place it at top-left of the PAPER */
+  .receipt-content {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 350px !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* 6. Hide elements we specifically don't want to print even inside the receipt container */
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  /* 7. Enforce SVG QR Code Colors so they aren't stripped by ink-saving features */
+  svg rect[fill="#ffffff"] {
+    fill: #ffffff !important;
+  }
+
+  svg path[fill="#000000"] {
+    fill: #000000 !important;
+  }
+}
+
+/* Custom Live Animations untuk Landing Page */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  50% {
+    transform: translateY(-30px) translateX(10px);
+  }
+
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+@keyframes floatDown {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  50% {
+    transform: translateY(40px) translateX(-15px);
+  }
+
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+.animate-float-up {
+  animation: floatUp 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-down {
+  animation: floatDown 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes gradientText {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%) translateX(-100%) rotate(45deg);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.1;
+  }
+
+  100% {
+    transform: translateY(200%) translateX(200%) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.scanline-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(230, 28, 36, 0.4) 50%, transparent 60%);
+  width: 200%;
+  height: 200%;
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Moving Car Animation */
+@keyframes driveRight {
+  0% {
+    transform: translateX(-150px);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(calc(100vw + 150px));
+    opacity: 0;
+  }
+}
+
+@keyframes driveBobbing {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.car-animation-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+  border-bottom: 2px solid var(--clr-border);
+}
+
+.car-wrapper {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  animation: driveRight 12s linear infinite;
+}
+
+.car-svg {
+  animation: driveBobbing 0.4s ease-in-out infinite;
+  fill: none;
+  stroke: var(--clr-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(230, 28, 36, 0.5));
+}
+
+/* Login Split Screen Layout */
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--clr-bg);
+  overflow: hidden;
+  position: relative;
+}
+
+.login-visual-side {
+  flex: 1.2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: none;
+  /* Hide on small screens */
+}
+
+.login-form-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 900px) {
+  .login-visual-side {
+    display: flex;
+  }
+}
+
+/* Glowing Card Effect (Fitur & Alur) */
+.glow-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(230, 28, 36, 0.05), transparent);
+  transform: skewX(-20deg);
+  transition: all 0.7s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glow-card:hover::before {
+  left: 200%;
+}
+
+.glow-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: rgba(230, 28, 36, 0.5);
+  box-shadow: 0 20px 40px -10px rgba(230, 28, 36, 0.25), inset 0 0 20px rgba(230, 28, 36, 0.05);
+  z-index: 10;
+}
+
+.glow-card:hover h3 {
+  color: var(--clr-primary);
+}
+
+.glow-card h3 {
+  transition: color 0.3s ease;
+}
+
+/* Neon Text for Background Numbers */
+.neon-text-bg {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(230, 28, 36, 0.2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(230, 28, 36, 0.15);
+}
+
+/* Interactive Badge in Tentang Kami */
+.premium-badge {
+  background: var(--clr-surface);
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.premium-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--clr-primary), var(--clr-success), transparent);
+  opacity: 0.8;
+}
+
+@keyframes pulseLogo {
+  0% {
+    filter: drop-shadow(0 0 15px rgba(245, 130, 32, 0.2));
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 30px rgba(245, 130, 32, 0.5)) drop-shadow(0 0 20px rgba(230, 28, 36, 0.4));
+    transform: scale(1.05);
+  }
+
+  100% {
+    filter: drop-shadow(0 0 15px rgba(245, 130, 32, 0.2));
+    transform: scale(1);
+  }
+}
+
+.logo-pulse {
+  animation: pulseLogo 4s infinite ease-in-out;
+}
+
+/* Modern Footer Border */
+.footer-top-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--clr-primary), var(--clr-success), transparent);
+  box-shadow: 0 0 20px 2px rgba(230, 28, 36, 0.3);
+}
+
+/* CCTV Monitoring Styles */
+.cctv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.cctv-camera {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--clr-border);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  transition: var(--transition);
+}
+
+.cctv-camera:hover {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 30px rgba(230, 28, 36, 0.2);
+}
+
+.cctv-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  filter: grayscale(0.5) contrast(1.2);
+}
+
+.cctv-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 3px, 3px 100%;
+  z-index: 2;
+}
+
+.cctv-header {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 3;
+}
+
+.cctv-tag {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: #fff;
+  border-left: 3px solid var(--clr-primary);
+}
+
+.cctv-rec {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-shadow: 0 0 10px rgba(230, 28, 36, 0.8);
+}
+
+.rec-dot {
+  width: 10px;
+  height: 10px;
+  background: #f00;
+  border-radius: 50%;
+  animation: pulseRed 1s infinite alternate;
+}
+
+@keyframes pulseRed {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px #f00;
+  }
+}
+
+.cctv-footer {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 3;
+}
+
+.cctv-stats {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cctv-time {
+  color: #fff;
+  font-family: monospace;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.cctv-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  animation: scanCCTV 8s linear infinite;
+  z-index: 4;
+}
+
+@keyframes scanCCTV {
+  0% {
+    top: 0;
+  }
+
+  100% {
+    top: 100%;
+  }
+}

@@ -1,0 +1,43 @@
+@startuml UC_Owner
+' ============================================================
+'  USE CASE - Owner (Laporan & Analitik)
+'  Griya Smart Parking System
+' ============================================================
+left to right direction
+skinparam backgroundColor #FAFAFA
+skinparam usecase {
+  BackgroundColor #FFF3E0
+  BorderColor #E65100
+  FontColor #212121
+}
+skinparam actor {
+  BackgroundColor #E1F5FE
+  BorderColor #01579B
+  FontColor #212121
+}
+skinparam shadowing false
+
+actor Owner
+
+rectangle "Pelaporan & Analitik (Owner)" {
+  usecase "Lihat Dashboard Analitik"         as O1
+  usecase "Filter Rentang Tanggal"           as O2
+  usecase "Lihat KPI\n(Pendapatan & Volume)" as O3
+  usecase "Lihat Grafik\nTren Pendapatan"    as O4
+  usecase "Lihat Grafik\nTraffic Kendaraan"  as O5
+  usecase "Lihat Komposisi\nJenis Kendaraan" as O6
+  usecase "Export Laporan CSV"               as O7
+}
+
+Owner --> O1
+Owner --> O2
+Owner --> O7
+
+O2 ..> O3 : <<include>>
+O2 ..> O4 : <<include>>
+O2 ..> O5 : <<include>>
+O2 ..> O6 : <<include>>
+O1 ..> O2 : <<include>>
+O7 ..> O2 : <<include>>
+
+@enduml
